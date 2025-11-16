@@ -1,0 +1,17 @@
+﻿C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(523,5): warning MSB8004: Intermediate Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Intermediate Directory.
+C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(524,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+  Scanning sources for module dependencies...
+  GLProject.cpp
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(173,21): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(226,46): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(246,19): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(248,25): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(303,46): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(329,21): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(367,46): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(370,21): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(480,66): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(634,25): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(635,27): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\GLProject\GLProject.cpp(636,27): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+  GLProject.vcxproj -> C:\Users\Smart Home\OneDrive\سطح المكتب\GLProject\GLProject\x64\Debug\GLProject.exe
