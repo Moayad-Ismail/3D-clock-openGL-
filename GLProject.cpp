@@ -13,11 +13,13 @@
 #endif
 
 const unsigned int WINDOW_WIDTH = 1200;
-const unsigned int WINDOW_HEIGHT = 900;
+const unsigned int WINDOW_HEIGHT = 600;
 
 float clockRotationX = 0.0f;
 float clockRotationY = 0.0f;
+float zoomLevel = 3.0f;
 float rotationSpeed = 1.5f;
+float zoomSpeed = 0.1f;
 
 const char* vertexShaderSource = R"(
     #version 330 core
@@ -87,9 +89,20 @@ void processInput(GLFWwindow* window)
     if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
         clockRotationY -= rotationSpeed;
 
+
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+        zoomLevel -= zoomSpeed;
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+        zoomLevel += zoomSpeed;
+
+
+    if (zoomLevel < 1.0f) zoomLevel = 1.0f;
+    if (zoomLevel > 10.0f) zoomLevel = 10.0f;
+
     if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS) {
         clockRotationX = 0.0f;
         clockRotationY = 0.0f;
+        zoomLevel = 3.0f;
     }
 }
 
@@ -139,7 +152,7 @@ unsigned int compileShaders()
 
 glm::mat4 getViewMatrix() {
     return glm::lookAt(
-        glm::vec3(0.0f, 0.0f, 3.0f),
+        glm::vec3(0.0f, 0.0f, zoomLevel),
         glm::vec3(0.0f, 0.0f, 0.0f),
         glm::vec3(0.0f, 1.0f, 0.0f)
     );
@@ -569,7 +582,7 @@ int main()
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
     GLFWwindow* window = glfwCreateWindow(WINDOW_WIDTH, WINDOW_HEIGHT,
-        "Elegant 3D Grandfather Clock - Use Arrow Keys to Rotate", NULL, NULL);
+        "Clock", NULL, NULL);
     if (!window)
     {
         std::cerr << "Failed to create GLFW window" << std::endl;
@@ -591,7 +604,7 @@ int main()
     unsigned int shaderProgram = compileShaders();
 
     glm::vec3 lightPos(2.0f, 2.0f, 2.0f);
-    glm::vec3 viewPos(0.0f, 0.0f, 3.0f);
+    glm::vec3 viewPos(0.0f, 0.0f, zoomLevel);
 
     while (!glfwWindowShouldClose(window))
     {
@@ -607,6 +620,8 @@ int main()
         glUniformMatrix4fv(glGetUniformLocation(shaderProgram, "view"), 1, GL_FALSE, &view[0][0]);
         glUniformMatrix4fv(glGetUniformLocation(shaderProgram, "projection"), 1, GL_FALSE, &projection[0][0]);
 
+
+        viewPos = glm::vec3(0.0f, 0.0f, zoomLevel);
         glUniform3f(glGetUniformLocation(shaderProgram, "lightPos"), lightPos.x, lightPos.y, lightPos.z);
         glUniform3f(glGetUniformLocation(shaderProgram, "viewPos"), viewPos.x, viewPos.y, viewPos.z);
         glUniform3f(glGetUniformLocation(shaderProgram, "lightColor"), 1.0f, 1.0f, 1.0f);
